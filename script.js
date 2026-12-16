@@ -20,3 +20,21 @@ if (toggle && navigation) {
 document.querySelectorAll('[data-year]').forEach((node) => {
   node.textContent = new Date().getFullYear();
 });
+
+
+// Load optional artwork after it is uploaded to the assets folder.
+// The existing image in src remains visible as a fallback until the target file exists.
+document.querySelectorAll('img[data-asset-src]').forEach((image) => {
+  const target = image.getAttribute('data-asset-src');
+  if (!target) return;
+
+  const probe = new Image();
+  probe.onload = () => {
+    image.src = target;
+    image.classList.add('asset-image-loaded');
+  };
+  probe.onerror = () => {
+    image.classList.add('asset-image-pending');
+  };
+  probe.src = target;
+});
