@@ -4,100 +4,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3f0b50">
+  <meta name="theme-color" content="#35145e">
 
   <meta name="description" content="Learn about Imsha Enterprises, its business vision, product development activities and featured consumer brand Imsha Creamery.">
 
   <title>About Us | Imsha Enterprises</title>
 
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
   <!-- ANNOUNCEMENT BAR -->
-  <div class="announcement">
-    <span>IMSHA ENTERPRISES <b>•</b> OUR COMPANY & VISION</span>
-    <a href="mailto:imshaenterprises.pk@gmail.com">
-      imshaenterprises.pk@gmail.com
-    </a>
-  </div>
+  <div class="announcement"><span>BUILDING BRANDS. CREATING OPPORTUNITIES.</span><a href="mailto:imshaenterprises.pk@gmail.com">imshaenterprises.pk@gmail.com</a></div>
 
   <!-- HEADER -->
   <header class="site-header">
-
-    <a class="enterprise-brand" href="index.html">
-      <img
-        src="assets/company-logo.webp"
-        alt="Imsha Enterprises official logo"
-        style="width:58px;height:58px;object-fit:contain;border-radius:10px;"
-      >
-
+  <div class="container">
+    <a class="enterprise-brand" href="index.html" aria-label="Imsha Enterprises home">
+      <span class="contact-brand-mark" aria-hidden="true">IM</span>
       <span class="enterprise-copy">
-        <strong>IMSHA ENTERPRISES</strong>
-        <small>Building ideas into brands</small>
+        <strong>Imsha Enterprises</strong>
+        <span>Building Brands. Creating Opportunities.</span>
       </span>
     </a>
-
-    <button
-      class="menu-toggle"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="primary-navigation"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="navigation" id="primary-navigation" aria-label="Primary navigation">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation">&#9776;</button>
+    <nav class="navigation" id="main-navigation" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a class="active" href="about.html">About Us</a>
-      <a href="creamery.html">Our Brand</a>
-      <a href="menu.html">Creamery Menu</a>
-      <a class="nav-cta" href="contact.html">
-        Contact Us <span>↗</span>
-      </a>
+      <a href="about.html" class="active" aria-current="page">About Us</a>
+      <a href="creamery.html">Imsha Creamery</a>
+      <a href="menu.html">Our Menu</a>
+      <a href="contact.html">Contact Us</a>
     </nav>
-
-  </header>
+  </div>
+</header>
 
 
   <main>
 
     <!-- ABOUT HERO -->
     <section class="page-hero corporate-page-hero">
-
-      <div class="page-hero-inner">
-
-        <p class="eyebrow light">
-          <span class="eyebrow-dot"></span>
-          ABOUT IMSHA ENTERPRISES
-        </p>
-
-        <h1>
-          Ideas with room
-          <em>to grow.</em>
-        </h1>
-
-        <p>
-          Building a business platform around brands, products,
-          commercial relationships and opportunities for future growth.
-        </p>
-
-      </div>
-
-      <div class="page-hero-art">
-        <img
-          src="assets/company-logo.webp"
-          alt="Imsha Enterprises logo"
-          style="width:180px;max-width:80%;height:auto;object-fit:contain;"
-        >
-      </div>
-
-    </section>
+  <div class="container page-hero-inner">
+    <div class="page-hero-copy">
+      <p class="eyebrow light"><span class="eyebrow-dot"></span> ABOUT IMSHA ENTERPRISES</p>
+      <h1>Ideas with room <em>to grow.</em></h1>
+      <p>Building a business platform around brands, products, commercial relationships and opportunities for future growth.</p>
+    </div>
+    <div class="page-hero-art"><div class="contact-brand-mark about-hero-mark" aria-label="Imsha Enterprises initials">IM</div></div>
+  </div>
+</section>
 
 
     <!-- COMPANY INTRODUCTION -->
@@ -179,12 +136,7 @@
     <!-- COMPANY IDENTITY -->
     <section class="about-brand-strip">
 
-      <div class="about-brand-logo">
-        <img
-          src="assets/company-logo.webp"
-          alt="Official Imsha Enterprises company logo"
-        >
-      </div>
+      <div class="about-brand-logo"><div class="contact-brand-mark about-strip-mark" aria-label="Imsha Enterprises initials">IM</div></div>
 
       <div>
 
@@ -299,67 +251,31 @@
 
   <!-- FOOTER -->
   <footer class="site-footer">
-
-    <div class="footer-main">
-
-      <div class="footer-brand">
-
-        <a class="enterprise-brand footer-enterprise-brand" href="index.html">
-
-          <img
-            src="assets/company-logo.webp"
-            alt="Imsha Enterprises official logo"
-            style="width:48px;height:48px;object-fit:contain;border-radius:8px;"
-          >
-
-          <span class="enterprise-copy">
-            <strong>IMSHA ENTERPRISES</strong>
-            <small>Building ideas into brands</small>
-          </span>
-
-        </a>
-
-        <p>
-          Building brands, exploring products and creating
-          business opportunities.
-        </p>
-
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <div class="contact-footer-brand">
+        <span class="contact-brand-mark footer-brand-mark" aria-hidden="true">IM</span>
+        <span><strong>Imsha Enterprises</strong><small>Building Brands. Creating Opportunities.</small></span>
       </div>
-
-
-      <div class="footer-links">
-        <strong>Company</strong>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="creamery.html">Imsha Creamery</a>
-        <a href="menu.html">Creamery Menu</a>
-      </div>
-
-
-      <div class="footer-links">
-        <strong>Business Enquiries</strong>
-        <a href="mailto:imshaenterprises.pk@gmail.com">
-          imshaenterprises.pk@gmail.com
-        </a>
-        <span>Pakistan</span>
-      </div>
-
+      <p>Developing consumer-focused products, brands and retail experiences through thoughtful ideas and business partnerships.</p>
     </div>
-
-
-    <div class="footer-bottom">
-
-      <span>
-        © <span data-year></span> Imsha Enterprises. All rights reserved.
-      </span>
-
-      <span>
-        Imsha Creamery is a project of Imsha Enterprises. <b>✦</b>
-      </span>
-
+    <div class="footer-links">
+      <h3>Explore</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="creamery.html">Imsha Creamery</a>
+      <a href="menu.html">Our Menu</a>
     </div>
-
-  </footer>
+    <div class="footer-links">
+      <h3>Contact</h3>
+      <a href="mailto:imshaenterprises.pk@gmail.com">imshaenterprises.pk@gmail.com</a>
+      <a href="tel:+923035038442">+92 303 5038442</a>
+      <p>House No. 4, Railway Dak Bungalow, Karachi Cantt, Karachi, Sindh, Pakistan.</p>
+      <a href="https://wa.me/923035038442" target="_blank" rel="noopener noreferrer">WhatsApp Us ↗</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container">© <span data-year></span> Imsha Enterprises (Private) Limited. All rights reserved.</div></div>
+</footer>
 
 </body>
 </html>
