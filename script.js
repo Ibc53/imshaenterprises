@@ -38,3 +38,37 @@ document.querySelectorAll('img[data-asset-src]').forEach((image) => {
   };
   probe.src = target;
 });
+
+
+// Imsha Creamery menu: category accordions and product image lightbox.
+document.querySelectorAll('.menu-category').forEach((category) => {
+  category.addEventListener('toggle', () => {
+    if (!category.open) return;
+    document.querySelectorAll('.menu-category').forEach((otherCategory) => {
+      if (otherCategory !== category) otherCategory.open = false;
+    });
+  });
+});
+const productLightbox = document.querySelector('#product-lightbox');
+const productLightboxImage = document.querySelector('#product-lightbox-image');
+const productLightboxTitle = document.querySelector('#product-lightbox-title');
+document.addEventListener('click', (event) => {
+  const productLink = event.target.closest('[data-product-image]');
+  if (productLink && productLightbox && productLightboxImage && productLightboxTitle) {
+    event.preventDefault();
+    const imagePath = productLink.getAttribute('data-product-image');
+    const productName = productLink.getAttribute('data-product-name') || 'Product image';
+    productLightboxTitle.textContent = productName;
+    productLightboxImage.src = imagePath;
+    productLightboxImage.alt = productName + ' promotional image';
+    if (typeof productLightbox.showModal === 'function') productLightbox.showModal();
+    else productLightbox.setAttribute('open', '');
+    return;
+  }
+  if (event.target.closest('[data-lightbox-close]') && productLightbox) productLightbox.close();
+});
+if (productLightbox) {
+  productLightbox.addEventListener('click', (event) => {
+    if (event.target === productLightbox) productLightbox.close();
+  });
+}
