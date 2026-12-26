@@ -1,74 +1,10 @@
-const toggle = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.navigation');
-
-if (toggle && navigation) {
-  toggle.addEventListener('click', () => {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!isOpen));
-    navigation.classList.toggle('is-open', !isOpen);
-    toggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-  });
-  navigation.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      toggle.setAttribute('aria-expanded', 'false');
-      navigation.classList.remove('is-open');
-      toggle.setAttribute('aria-label', 'Open navigation');
-    });
-  });
-}
-
-document.querySelectorAll('[data-year]').forEach((node) => {
-  node.textContent = new Date().getFullYear();
-});
-
-
-// Load optional artwork after it is uploaded to the assets folder.
-// The existing image in src remains visible as a fallback until the target file exists.
-document.querySelectorAll('img[data-asset-src]').forEach((image) => {
-  const target = image.getAttribute('data-asset-src');
-  if (!target) return;
-
-  const probe = new Image();
-  probe.onload = () => {
-    image.src = target;
-    image.classList.add('asset-image-loaded');
-  };
-  probe.onerror = () => {
-    image.classList.add('asset-image-pending');
-  };
-  probe.src = target;
-});
-
-
-// Imsha Creamery menu: category accordions and product image lightbox.
-document.querySelectorAll('.menu-category').forEach((category) => {
-  category.addEventListener('toggle', () => {
-    if (!category.open) return;
-    document.querySelectorAll('.menu-category').forEach((otherCategory) => {
-      if (otherCategory !== category) otherCategory.open = false;
-    });
-  });
-});
-const productLightbox = document.querySelector('#product-lightbox');
-const productLightboxImage = document.querySelector('#product-lightbox-image');
-const productLightboxTitle = document.querySelector('#product-lightbox-title');
-document.addEventListener('click', (event) => {
-  const productLink = event.target.closest('[data-product-image]');
-  if (productLink && productLightbox && productLightboxImage && productLightboxTitle) {
-    event.preventDefault();
-    const imagePath = productLink.getAttribute('data-product-image');
-    const productName = productLink.getAttribute('data-product-name') || 'Product image';
-    productLightboxTitle.textContent = productName;
-    productLightboxImage.src = imagePath;
-    productLightboxImage.alt = productName + ' promotional image';
-    if (typeof productLightbox.showModal === 'function') productLightbox.showModal();
-    else productLightbox.setAttribute('open', '');
-    return;
-  }
-  if (event.target.closest('[data-lightbox-close]') && productLightbox) productLightbox.close();
-});
-if (productLightbox) {
-  productLightbox.addEventListener('click', (event) => {
-    if (event.target === productLightbox) productLightbox.close();
-  });
-}
+"use strict";
+const toggle=document.querySelector(".nav-toggle"), nav=document.querySelector("#site-nav");
+function closeNav(){if(!toggle||!nav)return;nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation")}
+if(toggle&&nav){toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";nav.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation")});nav.addEventListener("click",e=>{if(e.target.closest("a"))closeNav()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav()})}
+document.querySelectorAll("[data-year]").forEach(el=>el.textContent=String(new Date().getFullYear()));
+const filters=[...document.querySelectorAll("[data-filter]")],groups=[...document.querySelectorAll("[data-group]")],status=document.querySelector("#filter-status");
+function selectFilter(key){if(!filters.some(b=>b.dataset.filter===key))key="all";filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===key)));groups.forEach(g=>g.hidden=key!=="all"&&g.dataset.group!==key);if(status){const count=groups.filter(g=>!g.hidden).reduce((sum,g)=>sum+g.querySelectorAll(".product-card").length,0);status.textContent=count+" product"+(count===1?"":"s")+" shown";}}
+if(filters.length){const aliases={"soft-serve":"frozen","sundaes":"frozen","menu-categories":"all"};function fromHash(){const hash=location.hash.slice(1);selectFilter(aliases[hash]||hash||"all")}filters.forEach(b=>b.addEventListener("click",()=>{const key=b.dataset.filter;selectFilter(key);history.replaceState(null,"",key==="all"?location.pathname+location.search:"#"+key)}));window.addEventListener("hashchange",fromHash);fromHash()}
+const dialog=document.querySelector("#photo-dialog"),photo=document.querySelector("#photo-img"),title=document.querySelector("#photo-title"),close=document.querySelector("#photo-close");let opener=null;
+if(dialog&&photo&&title&&typeof dialog.showModal==="function"){document.addEventListener("click",e=>{const link=e.target.closest("[data-photo]");if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();opener=link;photo.src=link.dataset.photo;photo.alt=link.dataset.name+" promotional artwork";title.textContent=link.dataset.name;dialog.showModal()});close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener("close",()=>{photo.removeAttribute("src");if(opener)opener.focus()})}
